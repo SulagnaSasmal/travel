@@ -7,6 +7,12 @@
 </section>
 <section class="section">
   <div class="wrap">
+    {{- with .Content }}
+    <div class="intro">
+      <h2>{{ $.Params.introHeading }}</h2>
+      {{ . }}
+    </div>
+    {{- end }}
     <h2 class="sr-only">Stories</h2>
     <ul class="stories">
       {{- range sort (where site.RegularPages "Section" "posts") "Date" "desc" }}

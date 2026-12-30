@@ -32,7 +32,7 @@ title = "The Window Seat"
 
 [params]
   author = "Sulagna Sasmal"
-  description = "Traveller. Stories from a wandering soul, one place at a time."
+  description = "Stories from a wandering soul, one place at a time."
   siteSection = "travel"          # marks Travel in the menu
   seriesHome = "The Window Seat"  # name above each story, linked to the home page
   allPostsLabel = "All stories"
