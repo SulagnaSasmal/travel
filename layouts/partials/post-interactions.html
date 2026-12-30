@@ -1,0 +1,53 @@
+{{- /* Replaces the blog's version: travel reactions, and comments that don't need an account.
+       Approved comments are in data/comments/<story folder>.yaml. */ -}}
+{{- $comments := index (hugo.Data.comments | default dict) .File.ContentBaseName }}
+<div class="post-interactions">
+  <div class="interaction-row">
+    <div class="reaction-chips" data-url="{{ .RelPermalink }}" role="group" aria-label="React to this story">
+      <span class="reaction-label">React</span>
+      <button class="chip" data-reaction="loved" aria-pressed="false">❤️ Loved this</button>
+      <button class="chip" data-reaction="been" aria-pressed="false">📍 Been there</button>
+      <button class="chip" data-reaction="list" aria-pressed="false">🧳 On my list</button>
+    </div>
+    <div class="share-group">
+      <span class="share-label">Share</span>
+      <a class="share-btn" href="https://wa.me/?text={{ printf "%s %s" .Title .Permalink | urlquery }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink | urlquery }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <button class="share-btn share-copy" data-url="{{ .Permalink }}">Copy link</button>
+    </div>
+  </div>
+
+  <section class="comments-section" id="comments">
+    <h2 class="comments-heading">Comments</h2>
+    <p class="discussion-prompt">{{ .Params.discussionPrompt | default "Have you been here? Tell me about it." }}</p>
+    {{- with $comments }}
+    <ol class="comment-list">
+      {{- range . }}
+      <li>
+        <p class="comment-by"><strong>{{ .name }}</strong> · <time datetime="{{ .date | time.Format "2006-01-02" }}">{{ .date | time.Format "2 January 2006" }}</time></p>
+        <p class="comment-text">{{ .text }}</p>
+        {{- with .reply }}
+        <div class="comment-reply"><p class="comment-by"><strong>Sulagna</strong></p><p class="comment-text">{{ . }}</p></div>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+    {{- end }}
+    <form class="comment-form" id="comment-form" data-page="{{ .RelPermalink }}" hidden>
+      <label for="cm-name">Your name</label>
+      <input id="cm-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+      <label for="cm-text">Your comment</label>
+      <textarea id="cm-text" name="comment" rows="5" maxlength="2000" required aria-describedby="cm-note"></textarea>
+      <div class="trap" aria-hidden="true">
+        <label for="cm-website">Leave this empty</label>
+        <input id="cm-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <p id="cm-note">I read every comment before it goes up. Your name and comment will be public.</p>
+      <button type="submit">Send comment</button>
+      <p class="comment-status" id="comment-status" role="status"></p>
+    </form>
+    <noscript><p>The comment form needs JavaScript. You can also <a href="mailto:sulagna.sasmal@gmail.com">email me</a>.</p></noscript>
+  </section>
+</div>
+{{- $js := resources.Get "js/comments.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>

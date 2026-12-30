@@ -12,3 +12,22 @@
   .stories li:first-child img { height: 100%; }
 }
 @media (max-width: 680px) { .stories { grid-template-columns: minmax(0, 1fr); } }
+
+/* Comments */
+.comment-list { margin: 0 0 2rem; padding: 0; list-style: none; }
+.comment-list li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.comment-by { margin: 0; color: var(--muted); }
+.comment-by strong { color: var(--ink); }
+.comment-text { margin: .35rem 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.comment-reply { margin: 1rem 0 0 1.25rem; padding: .9rem 1.1rem; border-radius: var(--radius); background: var(--tint); }
+.comment-form { position: relative; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint); }
+.comment-form[hidden] { display: none; }
+.comment-form label { display: block; margin-bottom: .35rem; font-weight: 650; }
+.comment-form input, .comment-form textarea { display: block; width: 100%; min-height: 48px; margin-bottom: 1.1rem; padding: .55rem .85rem; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--page); color: var(--ink); font: inherit; }
+.comment-form textarea { resize: vertical; }
+.comment-form p { margin: 0 0 1rem; color: var(--muted); font-size: 1rem; }
+.comment-form button { min-height: 48px; padding: .55rem 1.35rem; border: 0; border-radius: var(--radius); background: var(--link); color: var(--on-link); font: inherit; font-weight: 650; cursor: pointer; }
+.comment-form button:hover { background: var(--link-hover); }
+.comment-form button:disabled { opacity: .55; cursor: wait; }
+.comment-form .comment-status { min-height: 1.6em; margin: .8rem 0 0; color: var(--ink); }
+.trap { position: absolute; left: -9999px; }
