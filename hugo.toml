@@ -1,0 +1,57 @@
+baseURL = "https://sulagnasasmal.com/travel/"
+locale = "en-us"
+timeZone = "Asia/Kolkata"
+title = "The Window Seat"
+
+# The design comes from the blog repository, which the workflow puts in themes/blog.
+# Anything in this repository's own layouts and assets folders wins over it.
+[module]
+  [[module.imports]]
+    path = "blog"
+    ignoreConfig = true
+    ignoreImports = true
+    [[module.imports.mounts]]
+      source = "layouts"
+      target = "layouts"
+    [[module.imports.mounts]]
+      source = "assets"
+      target = "assets"
+    [[module.imports.mounts]]
+      source = "static/assets"
+      target = "static/assets"
+    [[module.imports.mounts]]
+      source = "static/js"
+      target = "static/js"
+    [[module.imports.mounts]]
+      source = "static"
+      target = "static"
+      files = ["*.svg", "*.png"]
+  [[module.imports]]
+    path = "blog/themes/PaperMod"
+    ignoreConfig = true
+
+[params]
+  author = "Sulagna Sasmal"
+  description = "Traveller. Stories from a wandering soul, one place at a time."
+  siteSection = "travel"          # marks Travel in the menu
+  seriesHome = "The Window Seat"  # name above each story, linked to the home page
+  allPostsLabel = "All stories"
+  homeLabel = "Go to The Window Seat"
+  ShowReadingTime = true
+  ShowPostNavLinks = true
+  defaultTheme = "auto"
+  disableThemeToggle = true
+
+  [params.assets]
+    favicon = "favicon.svg"
+    favicon16x16 = "favicon.svg"
+    favicon32x32 = "favicon.svg"
+    apple_touch_icon = "apple-touch-icon.png"
+    safari_pinned_tab = "safari-pinned-tab.svg"
+    theme_color = "#ffffff"
+
+[permalinks.page]
+  posts = "/:contentbasename/"
+
+[markup.goldmark.extensions.typographer]
+  disable = true

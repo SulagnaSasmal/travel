@@ -1,0 +1,29 @@
+{{- define "main" }}
+<section class="band page-head">
+  <div class="wrap">
+    <h1>{{ site.Title }}</h1>
+    <p>{{ site.Params.description }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2 class="sr-only">Stories</h2>
+    <ul class="stories">
+      {{- range sort (where site.RegularPages "Section" "posts") "Date" "desc" }}
+      <li>
+        <a href="{{ .RelPermalink }}">
+          {{- with .Resources.GetMatch (.Param "cover.image") }}
+          <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
+          {{- end }}
+          <div>
+            <p class="head-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · {{ .ReadingTime }} min read</p>
+            <h3>{{ .Title }}</h3>
+            <p>{{ .Description }}</p>
+          </div>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
